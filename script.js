@@ -12,7 +12,7 @@ const releases = [
     title: "nxdus txllens",
     type: "ALBUM",
     year: "2026",
-    cover: "coverarts/Project_(20261121123458).png",
+    cover: "coverarts/Project%20(20261121123458).png",
     tracks: [
       { title: "jumpxut.", src: "music/jumpxut.mp3", format: "MP3", durationNote: "" },
       { title: "feng shui.", src: "music/shui.mp3", format: "MP3", durationNote: "" },
