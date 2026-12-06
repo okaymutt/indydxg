@@ -79,10 +79,10 @@ const releases = [
     ]
   },
   {
-    title: "the stars are falling",
+    title: "what is your desire?",
     type: "MIXTAPE",
     year: "2025",
-    cover: "images/20251013_224552_oneworld%20alt%20cover.PNG",
+    cover: "images/4%20cover%20art.PNG",
     tracks: [
     ]
   },
