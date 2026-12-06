@@ -82,7 +82,7 @@ const releases = [
     title: "what is your desire?",
     type: "MIXTAPE",
     year: "2025",
-    cover: "coverarts/4%20cover%20art.PNG",
+    cover: "images/4%20cover%20art.PNG",
     tracks: [
     ]
   },
