@@ -32,6 +32,14 @@
     const movies = [
 
         {
+            title: "intx hiraeth.",
+            year: "2025",
+            thumbnail: "",
+            src: "videos/into%20hiraeth%20visual.mp4",
+            description: "xfficial music video."
+        },
+       
+        {
             title: "hirxyuki.",
             year: "2025",
             thumbnail: "",
