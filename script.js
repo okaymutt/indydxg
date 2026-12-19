@@ -16,7 +16,7 @@ const releases = [
     tracks: [
       { title: "jumpxut.", src: "music/jumpxut.mp3", format: "MP3", durationNote: "" },
       { title: "feng shui.", src: "music/shui.mp3", format: "MP3", durationNote: "" },
-      { title: "bambxxzled.", src: "music/bamb.mp3", format: "MP3", durationNote: "" },
+      { title: "bambxxzled?!", src: "music/bamb.mp3", format: "MP3", durationNote: "" },
       { title: "hey buddy.", src: "music/buddy.mp3", format: "MP3", durationNote: "" },
       { title: "bxwser.", src: "music/bxwser.mp3", format: "MP3", durationNote: "" },
       { title: "lxnewxlves.", src: "music/lxnewxlves.mp3", format: "MP3", durationNote: "" },
