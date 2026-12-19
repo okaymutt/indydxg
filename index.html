@@ -785,21 +785,56 @@
     syncVisualizerBorder();
   </script>
 
-  <!-- MUTTXP STARTUP SEQUENCE -->
+    <!-- MUTTXP STARTUP SEQUENCE -->
   <script>
-    (() => {
-      const startup = document.getElementById("startup-screen");
-
-      if (!startup) return;
-
-      window.setTimeout(() => {
-        startup.classList.add("startup-exit");
-
-        window.setTimeout(() => {
-          startup.remove();
-        }, 650);
+  (() => {
+  
+      const startup =
+          document.getElementById("startup-screen");
+  
+      const logon =
+          document.getElementById("logon-screen");
+  
+      const loginButton =
+          document.getElementById("logon-button");
+  
+      if (!startup || !logon || !loginButton) return;
+  
+      document.body.classList.add("muttxp-locked");
+  
+      /* Startup sequence */
+  
+      setTimeout(() => {
+  
+          logon.hidden = false;
+  
+          startup.classList.add("startup-exit");
+  
+          setTimeout(() => {
+              startup.remove();
+              loginButton.focus();
+          }, 650);
+  
       }, 3000);
-    })();
+  
+      /* Login sequence */
+  
+      loginButton.addEventListener("click", () => {
+  
+          loginButton.disabled = true;
+  
+          document.body.classList.remove("muttxp-locked");
+          document.body.classList.add("muttxp-unlocked");
+  
+          logon.classList.add("logon-exit");
+  
+          setTimeout(() => {
+              logon.remove();
+          }, 750);
+  
+      });
+  
+  })();
   </script>
 
 </body>
