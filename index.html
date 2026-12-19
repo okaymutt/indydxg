@@ -8,10 +8,11 @@
   <link rel="manifest" href="manifest.json">
   <meta name="description" content="indydxg music archive — releases, tracks, and sounds.">
 
-  <title>dxgkid media player</title>
+  <title>muttXP</title>
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="library-ui.css?v=22">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="library-ui.css?v=30">
+  <link rel="stylesheet" href="desktop.css?v=1">
 
   <style>
     /* ===== MONOCHROME MILKDROP PANE ===== */
@@ -234,10 +235,10 @@
       height: 100%;
       flex: 0 0 13px;
       background: linear-gradient(
-        180deg,
-        #9dbaff 0%,
-        #477de9 45%,
-        #1646b5 100%
+          180deg,
+          #eeeeee 0%,
+          #888888 45%,
+          #333333 100%
       );
       box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
     }
@@ -310,13 +311,72 @@
   </div>
   <!-- END MUTTXP STARTUP SCREEN -->
 
-  <main class="app-frame">
+    <!-- MUTTXP LOGON SCREEN -->
+  
+  <div id="logon-screen" class="logon-screen" hidden>
+  
+      <div class="logon-content">
+  
+          <div class="logon-avatar">
+              <img src="images/qxw5Pi.jpeg" alt="Profile picture">
+          </div>
+  
+          <div class="logon-username">
+              indydxg
+          </div>
+  
+          <div class="logon-status">
+              Locked
+          </div>
+  
+          <button id="logon-button">
+              Log in ➜
+          </button>
+  
+      </div>
+  
+      <div class="logon-branding">
+          times infinity© | MUTTXP
+      </div>
+  
+  </div>
+  
+  <!-- END MUTTXP LOGON SCREEN -->
+
+  <!-- MUTTXP DESKTOP -->
+  
+  <div id="desktop-launcher" hidden>
+  
+      <div class="desktop-icons">
+  
+          <button class="desktop-icon" id="open-media">
+              <span class="desktop-icon-image">♫</span>
+              <span>Media Player</span>
+          </button>
+  
+          <button class="desktop-icon" id="open-movie">
+              <span class="desktop-icon-image">▶</span>
+              <span>Movie Player</span>
+          </button>
+  
+      </div>
+  
+      <div class="desktop-branding">
+          times infinity© [MUTTXP]
+      </div>
+  
+  </div>
+  
+  <main class="app-frame" id="media-window" hidden>
 
     <header class="titlebar">
       <span class="app-icon" aria-hidden="true">▶</span>
       <span>dxgkid media player</span>
-      <div class="window-buttons" aria-hidden="true">
-        <i>_</i><i>□</i><i>×</i>
+      <div class="window-buttons">
+          <i aria-hidden="true">_</i>
+          <i aria-hidden="true">□</i>
+          <button class="app-close" id="close-media"
+              aria-label="Close media player">×</button>
       </div>
     </header>
 
@@ -551,7 +611,77 @@
     </div>
   </main>
 
-  <footer id="links">
+  <!-- MUTTXP MOVIE PLAYER -->
+  
+  <section class="app-frame" id="movie-window" hidden>
+  
+      <header class="titlebar">
+  
+          <span class="app-icon">▶</span>
+          <span>dxgkid movie player</span>
+  
+          <div class="window-buttons">
+              <i aria-hidden="true">_</i>
+              <i aria-hidden="true">□</i>
+              <button class="app-close" id="close-movie"
+                  aria-label="Close movie player">×</button>
+          </div>
+  
+      </header>
+  
+      <div class="menu-bar">
+          <span>File</span>
+          <span>View</span>
+          <span>Play</span>
+          <span>Help</span>
+      </div>
+  
+      <div class="movie-shell">
+  
+          <!-- VIDEO LIBRARY -->
+  
+          <div id="movie-library">
+  
+              <div class="movie-heading">
+                  VISUAL ARCHIVE
+              </div>
+  
+              <div class="movie-grid" id="movie-grid">
+              </div>
+  
+          </div>
+  
+          <!-- VIDEO PLAYBACK -->
+  
+          <div id="movie-playback" hidden>
+  
+              <button class="back-button" id="movie-back">
+                  ‹ BACK TX VISUALS
+              </button>
+  
+              <div class="movie-heading" id="movie-title">
+                  chxxse a visual!
+              </div>
+  
+              <video
+                  id="movie-video"
+                  controls
+                  playsinline
+                  preload="metadata">
+              </video>
+  
+              <div class="movie-description" id="movie-description">
+              </div>
+  
+          </div>
+  
+      </div>
+  
+  </section>
+  
+  <!-- END MUTTXP MOVIE PLAYER -->
+
+  <footer id="links" hidden>
     <a href="https://indydxg.itch.io/">itch.io</a>
     <span>© <span id="year"></span> times infinity</span>
     <a href="https://timesinfinity.xyz">website</a>
@@ -753,22 +883,7 @@
     syncVisualizerBorder();
   </script>
 
-  <!-- MUTTXP STARTUP SEQUENCE -->
-  <script>
-    (() => {
-      const startup = document.getElementById("startup-screen");
-
-      if (!startup) return;
-
-      window.setTimeout(() => {
-        startup.classList.add("startup-exit");
-
-        window.setTimeout(() => {
-          startup.remove();
-        }, 650);
-      }, 3000);
-    })();
-  </script>
+  <script src="desktop.js?v=1"></script>
 
 </body>
 </html>
