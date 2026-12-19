@@ -9,6 +9,16 @@
 const releases = [
 
   {
+    title: "better luck next time.",
+    type: "SINGLE",
+    year: "2025",
+    cover: "coverarts/blnt%20cover%20art.png",
+    tracks: [
+      { title: "better luck next time.", src: "music/woes(song).wav", format: "WAV", durationNote: "" }
+    ]
+  },
+  
+  {
     title: "nxdus txllens",
     type: "ALBUM",
     year: "2026",
