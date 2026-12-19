@@ -109,7 +109,7 @@
    
    }
    
-    function () {
+   function renderMovies() {
 
         movieGrid.replaceChildren();
 
