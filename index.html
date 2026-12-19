@@ -10,8 +10,9 @@
 
   <title>muttXP</title>
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="library-ui.css?v=22">
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="library-ui.css?v=30">
+  <link rel="stylesheet" href="desktop.css?v=1">
 
   <style>
     /* ===== MONOCHROME MILKDROP PANE ===== */
@@ -366,13 +367,16 @@
   
   </div>
   
-  <main class="app-frame">
+  <main class="app-frame" id="media-window" hidden>
 
     <header class="titlebar">
       <span class="app-icon" aria-hidden="true">▶</span>
       <span>dxgkid media player</span>
-      <div class="window-buttons" aria-hidden="true">
-        <i>_</i><i>□</i><i>×</i>
+      <div class="window-buttons">
+          <i aria-hidden="true">_</i>
+          <i aria-hidden="true">□</i>
+          <button class="app-close" id="close-media"
+              aria-label="Close media player">×</button>
       </div>
     </header>
 
@@ -607,6 +611,76 @@
     </div>
   </main>
 
+  <!-- MUTTXP MOVIE PLAYER -->
+  
+  <section class="app-frame" id="movie-window" hidden>
+  
+      <header class="titlebar">
+  
+          <span class="app-icon">▶</span>
+          <span>dxgkid movie player</span>
+  
+          <div class="window-buttons">
+              <i aria-hidden="true">_</i>
+              <i aria-hidden="true">□</i>
+              <button class="app-close" id="close-movie"
+                  aria-label="Close movie player">×</button>
+          </div>
+  
+      </header>
+  
+      <div class="menu-bar">
+          <span>File</span>
+          <span>View</span>
+          <span>Play</span>
+          <span>Help</span>
+      </div>
+  
+      <div class="movie-shell">
+  
+          <!-- VIDEO LIBRARY -->
+  
+          <div id="movie-library">
+  
+              <div class="movie-heading">
+                  VISUAL ARCHIVE
+              </div>
+  
+              <div class="movie-grid" id="movie-grid">
+              </div>
+  
+          </div>
+  
+          <!-- VIDEO PLAYBACK -->
+  
+          <div id="movie-playback" hidden>
+  
+              <button class="back-button" id="movie-back">
+                  ‹ BACK TX VISUALS
+              </button>
+  
+              <div class="movie-heading" id="movie-title">
+                  chxxse a visual!
+              </div>
+  
+              <video
+                  id="movie-video"
+                  controls
+                  playsinline
+                  preload="metadata">
+              </video>
+  
+              <div class="movie-description" id="movie-description">
+              </div>
+  
+          </div>
+  
+      </div>
+  
+  </section>
+  
+  <!-- END MUTTXP MOVIE PLAYER -->
+
   <footer id="links">
     <a href="https://indydxg.itch.io/">itch.io</a>
     <span>© <span id="year"></span> times infinity</span>
@@ -809,57 +883,7 @@
     syncVisualizerBorder();
   </script>
 
-    <!-- MUTTXP STARTUP SEQUENCE -->
-  <script>
-  (() => {
-  
-      const startup =
-          document.getElementById("startup-screen");
-  
-      const logon =
-          document.getElementById("logon-screen");
-  
-      const loginButton =
-          document.getElementById("logon-button");
-  
-      if (!startup || !logon || !loginButton) return;
-  
-      document.body.classList.add("muttxp-locked");
-  
-      /* Startup sequence */
-  
-      setTimeout(() => {
-  
-          logon.hidden = false;
-  
-          startup.classList.add("startup-exit");
-  
-          setTimeout(() => {
-              startup.remove();
-              loginButton.focus();
-          }, 650);
-  
-      }, 3000);
-  
-      /* Login sequence */
-  
-      loginButton.addEventListener("click", () => {
-  
-          loginButton.disabled = true;
-  
-          document.body.classList.remove("muttxp-locked");
-          document.body.classList.add("muttxp-unlocked");
-  
-          logon.classList.add("logon-exit");
-  
-          setTimeout(() => {
-              logon.remove();
-          }, 750);
-  
-      });
-  
-  })();
-  </script>
+  <script src="desktop.js?v=1"></script>
 
 </body>
 </html>
