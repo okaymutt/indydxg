@@ -186,7 +186,7 @@ const releases = [
     title: "hocus pocus",
     type: "MIXTAPE",
     year: "2024",
-    cover: "images/digicamfx-collage-2026-10-18T08-41-03.jpg",
+    cover: "images/hocuspocus.png",
     tracks: [
 
       { title: "sxrcerer.", src: "music/hocus%20pocus/sorcerersong.mp3", format: "MP3", durationNote: "" },
@@ -197,6 +197,15 @@ const releases = [
       { title: "kill yxurself.", src: "music/hocus%20pocus/killyourselfsong.mp3", format: "MP3", durationNote: "" },
       { title: "hxwl.", src: "music/hocus%20pocus/howlsongFINAL.mp3", format: "MP3", durationNote: "" }
       
+    ]
+  }
+
+  {
+    title: "777",
+    type: "EP",
+    year: "2024",
+    cover: "coverarts/777.png",
+    tracks: [
     ]
   }
 ];
