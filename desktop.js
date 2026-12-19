@@ -60,8 +60,56 @@
     /* =====================================
        VIDEO LIBRARY
        ===================================== */
-
-    function renderMovies() {
+   /* AUTOMATIC VIDEO THUMBNAILS */
+   
+   function generateThumbnail(src, target) {
+   
+       const preview = document.createElement("video");
+   
+       preview.preload = "metadata";
+       preview.muted = true;
+       preview.playsInline = true;
+   
+       preview.addEventListener("loadedmetadata", () => {
+   
+           const duration = preview.duration;
+   
+           if (!Number.isFinite(duration) || duration <= 0) return;
+   
+           const randomTime = duration * (
+               0.15 + Math.random() * 0.70
+           );
+   
+           preview.currentTime = randomTime;
+   
+       }, { once: true });
+   
+       preview.addEventListener("seeked", () => {
+   
+           const canvas = document.createElement("canvas");
+   
+           canvas.width = 480;
+           canvas.height = 270;
+   
+           const ctx = canvas.getContext("2d");
+   
+           try {
+               ctx.drawImage(preview, 0, 0, 480, 270);
+               target.src = canvas.toDataURL("image/jpeg", 0.85);
+           } catch (error) {
+               console.warn("Thumbnail generation failed:", error);
+           } finally {
+               preview.removeAttribute("src");
+               preview.load();
+           }
+   
+       }, { once: true });
+   
+       preview.src = src;
+   
+   }
+   
+    function () {
 
         movieGrid.replaceChildren();
 
@@ -72,17 +120,15 @@
             card.type = "button";
             card.className = "movie-card";
 
-            const thumbnail = document.createElement(
-                movie.thumbnail ? "img" : "span"
-            );
-
+            const thumbnail = document.createElement("img");
+            
             thumbnail.className = "movie-thumbnail";
-
+            thumbnail.alt = "";
+            
             if (movie.thumbnail) {
                 thumbnail.src = movie.thumbnail;
-                thumbnail.alt = "";
             } else {
-                thumbnail.textContent = "▶";
+                generateThumbnail(movie.src, thumbnail);
             }
 
             const title = document.createElement("span");
