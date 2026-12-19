@@ -205,16 +205,49 @@
             openApplication("movie");
         });
 
-    /* Window close buttons */
-
-    document.getElementById("close-media")
-        .addEventListener("click", showDesktop);
-
-    document.getElementById("close-movie")
-        .addEventListener("click", showDesktop);
-
-    document.getElementById("movie-back")
-        .addEventListener("click", returnToMovieLibrary);
+   /* Animated window closing */
+   
+   let isClosing = false;
+   
+   function closeAnimated(appWindow) {
+   
+       if (isClosing || appWindow.hidden) return;
+   
+       isClosing = true;
+   
+       audio.pause();
+       video.pause();
+   
+       appWindow.classList.remove("app-opening");
+       appWindow.classList.add("app-closing");
+   
+       const reducedMotion = window.matchMedia(
+           "(prefers-reduced-motion: reduce)"
+       ).matches;
+   
+       setTimeout(() => {
+   
+           appWindow.classList.remove("app-closing");
+   
+           showDesktop();
+   
+           isClosing = false;
+   
+       }, reducedMotion ? 0 : 300);
+   
+   }
+   
+   /* Window close buttons */
+   
+   document.getElementById("close-media")
+       .addEventListener("click", () => {
+           closeAnimated(mediaWindow);
+       });
+   
+   document.getElementById("close-movie")
+       .addEventListener("click", () => {
+           closeAnimated(movieWindow);
+       });
 
     /* Extra playback protection */
 
