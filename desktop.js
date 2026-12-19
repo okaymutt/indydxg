@@ -32,18 +32,18 @@
     const movies = [
 
         {
-            title: "my first visual.",
-            year: "2026",
+            title: "hirxyuki.",
+            year: "2025",
             thumbnail: "",
-            src: "videos/my-first-visual.mp4",
+            src: "videos/hiroyuki%20visual.mp4",
             description: "xfficial music video."
         },
 
         {
-            title: "my second visual.",
-            year: "2026",
+            title: "xne chance.",
+            year: "2025",
             thumbnail: "",
-            src: "videos/my-second-visual.mp4",
+            src: "videos/one%20chance%20lyric%20vis.mp4",
             description: "xfficial music video."
         }
 
