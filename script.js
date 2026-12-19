@@ -198,7 +198,7 @@ const releases = [
       { title: "hxwl.", src: "music/hocus%20pocus/howlsongFINAL.mp3", format: "MP3", durationNote: "" }
       
     ]
-  }
+  },
   {
     title: "777",
     type: "EP",
