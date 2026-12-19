@@ -84,6 +84,21 @@ const releases = [
     year: "2025",
     cover: "coverarts/4%20cover%20art.png",
     tracks: [
+      { title: "dxnnie darkx.", src: "music/the%20stars%20are%20falling/donnie%20darko.mp3", format: "MP3", durationNote: "" },
+      { title: "hachi's revenge.", src: "music/the%20stars%20are%20falling/hachi's%20revenge.mp3", format: "MP3", durationNote: "" },
+      { title: "bastard.", src: "music/the%20stars%20are%20falling/bastard.mp3", format: "MP3", durationNote: "" },
+      { title: "ren n stimpy.", src: "music/the%20stars%20are%20falling/ren%20n%20stimpy.mp3", format: "MP3", durationNote: "" },
+      { title: "genxcide.", src: "music/the%20stars%20are%20falling/genocide.mp3", format: "MP3", durationNote: "" },
+      { title: "lxrdfenrir.", src: "music/the%20stars%20are%20falling/lordfenrir.mp3", format: "MP3", durationNote: "" },
+      { title: "snagglepuss.", src: "music/the%20stars%20are%20falling/snagglepuss.mp3", format: "MP3", durationNote: "" },
+      { title: "cujx.", src: "music/the%20stars%20are%20falling/klexos.mp3", format: "MP3", durationNote: "" },
+      { title: "the hxuse is xn fire.", src: "music/the%20stars%20are%20falling/the%20house%20is%20on%20fire.mp3", format: "MP3", durationNote: "" },
+      { title: "22.", src: "music/the%20stars%20are%20falling/22.mp3", format: "MP3", durationNote: "" },
+      { title: "jennifer hills.", src: "music/the%20stars%20are%20falling/jennifer%20hills.mp3", format: "MP3", durationNote: "" },
+      { title: "deadpaws.", src: "music/the%20stars%20are%20falling/deadpaws.mp3", format: "MP3", durationNote: "" },
+      { title: "herx.", src: "music/the%20stars%20are%20falling/hero.mp3", format: "MP3", durationNote: "" },
+
+      
     ]
   },
   
