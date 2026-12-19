@@ -1,0 +1,286 @@
+
+/* =========================================
+   MUTTXP // WINDOW MANAGER
+   ========================================= */
+
+(() => {
+
+    const desktop = document.getElementById("desktop-launcher");
+
+    const mediaWindow = document.getElementById("media-window");
+    const movieWindow = document.getElementById("movie-window");
+
+    const startup = document.getElementById("startup-screen");
+    const logon = document.getElementById("logon-screen");
+    const loginButton = document.getElementById("logon-button");
+
+    const footer = document.getElementById("links");
+
+    const audio = document.getElementById("audio");
+    const video = document.getElementById("movie-video");
+
+    const movieLibrary = document.getElementById("movie-library");
+    const moviePlayback = document.getElementById("movie-playback");
+    const movieGrid = document.getElementById("movie-grid");
+
+    let currentApp = null;
+
+    /* =====================================
+       MUSIC VIDEO CATALOG
+       ===================================== */
+
+    const movies = [
+
+        {
+            title: "my first visual.",
+            year: "2026",
+            thumbnail: "",
+            src: "videos/my-first-visual.mp4",
+            description: "xfficial music video."
+        },
+
+        {
+            title: "my second visual.",
+            year: "2026",
+            thumbnail: "",
+            src: "videos/my-second-visual.mp4",
+            description: "xfficial music video."
+        }
+
+    ];
+
+    /* =====================================
+       VIDEO LIBRARY
+       ===================================== */
+
+    function renderMovies() {
+
+        movieGrid.replaceChildren();
+
+        movies.forEach(movie => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+            card.className = "movie-card";
+
+            const thumbnail = document.createElement(
+                movie.thumbnail ? "img" : "span"
+            );
+
+            thumbnail.className = "movie-thumbnail";
+
+            if (movie.thumbnail) {
+                thumbnail.src = movie.thumbnail;
+                thumbnail.alt = "";
+            } else {
+                thumbnail.textContent = "▶";
+            }
+
+            const title = document.createElement("span");
+            title.className = "movie-card-title";
+            title.textContent = movie.title;
+
+            const year = document.createElement("span");
+            year.className = "movie-card-year";
+            year.textContent = movie.year;
+
+            card.append(thumbnail, title, year);
+
+            card.addEventListener("click", () => {
+                playMovie(movie);
+            });
+
+            movieGrid.appendChild(card);
+
+        });
+
+    }
+
+    /* =====================================
+       VIDEO PLAYBACK
+       ===================================== */
+
+    function playMovie(movie) {
+
+        audio.pause();
+        video.pause();
+
+        document.getElementById("movie-title")
+            .textContent = movie.title;
+
+        document.getElementById("movie-description")
+            .textContent = movie.description || "";
+
+        video.src = movie.src;
+
+        movieLibrary.hidden = true;
+        moviePlayback.hidden = false;
+
+        video.load();
+
+        video.play().catch(() => {
+            // The user can press the native play button.
+        });
+
+    }
+
+    function returnToMovieLibrary() {
+
+        video.pause();
+
+        video.removeAttribute("src");
+        video.load();
+
+        moviePlayback.hidden = true;
+        movieLibrary.hidden = false;
+
+    }
+
+    /* =====================================
+       APPLICATION MANAGEMENT
+       ===================================== */
+
+    function closeApplications() {
+
+        audio.pause();
+
+        returnToMovieLibrary();
+
+        mediaWindow.hidden = true;
+        movieWindow.hidden = true;
+
+        mediaWindow.classList.remove("app-opening");
+        movieWindow.classList.remove("app-opening");
+
+        if (footer) footer.hidden = true;
+
+        currentApp = null;
+
+    }
+
+    function showDesktop() {
+
+        closeApplications();
+
+        desktop.hidden = false;
+
+        document.getElementById("open-media")
+            .focus({ preventScroll: true });
+
+    }
+
+    function openApplication(app) {
+
+        closeApplications();
+
+        desktop.hidden = true;
+
+        const selectedWindow =
+            app === "media" ? mediaWindow : movieWindow;
+
+        selectedWindow.hidden = false;
+
+        selectedWindow.classList.add("app-opening");
+
+        if (footer) {
+            footer.hidden = app !== "media";
+        }
+
+        currentApp = app;
+
+        window.scrollTo(0, 0);
+
+    }
+
+    /* Desktop shortcuts */
+
+    document.getElementById("open-media")
+        .addEventListener("click", () => {
+            openApplication("media");
+        });
+
+    document.getElementById("open-movie")
+        .addEventListener("click", () => {
+            openApplication("movie");
+        });
+
+    /* Window close buttons */
+
+    document.getElementById("close-media")
+        .addEventListener("click", showDesktop);
+
+    document.getElementById("close-movie")
+        .addEventListener("click", showDesktop);
+
+    document.getElementById("movie-back")
+        .addEventListener("click", returnToMovieLibrary);
+
+    /* Extra playback protection */
+
+    video.addEventListener("play", () => {
+        audio.pause();
+    });
+
+    audio.addEventListener("play", () => {
+        video.pause();
+
+        if (currentApp !== "media") {
+            audio.pause();
+        }
+    });
+
+    /* =====================================
+       STARTUP + LOGON SEQUENCE
+       ===================================== */
+
+    closeApplications();
+
+    desktop.hidden = true;
+
+    document.body.classList.remove(
+        "muttxp-locked",
+        "muttxp-unlocked"
+    );
+
+    if (startup && logon && loginButton) {
+
+        setTimeout(() => {
+
+            logon.hidden = false;
+
+            startup.classList.add("startup-exit");
+
+            setTimeout(() => {
+                startup.remove();
+                loginButton.focus();
+            }, 650);
+
+        }, 3000);
+
+        loginButton.addEventListener("click", () => {
+
+            loginButton.disabled = true;
+
+            showDesktop();
+
+            logon.classList.add("logon-exit");
+
+            setTimeout(() => {
+                logon.remove();
+            }, 750);
+
+        });
+
+    } else {
+
+        if (startup) startup.remove();
+        if (logon) logon.remove();
+
+        showDesktop();
+
+    }
+
+    renderMovies();
+
+})();
