@@ -274,3 +274,37 @@
     text-shadow: none !important;
     box-shadow: none !important;
 }
+/* ===== NOW PLAYING PANEL FIX ===== */
+
+.now-info {
+    background: transparent !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 4px;
+    box-shadow: none !important;
+}
+
+/* Nxw Playing header */
+
+.now-info-heading {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-bottom: 1px solid #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Playback status */
+
+#player-state {
+    background: transparent !important;
+    color: #cccccc !important;
+    border: none !important;
+}
+
+/* Track information */
+
+.now-info .eyebrow,
+.now-info h1,
+.now-info p {
+    color: #ffffff !important;
+}
