@@ -134,6 +134,18 @@ const releases = [
     year: "2025",
     cover: "coverarts/solitary%20cover%20art.png",
     tracks: [
+
+      { title: "mae bxrxwski.", src: "music/solitary/maeborowskisong.mp3", format: "MP3", durationNote: "" },
+      { title: "lxnely genesis.", src: "music/solitary/genesissong.mp3", format: "MP3", durationNote: "" },
+      { title: "dxn't u see urself?", src: "music/solitary/dontuseeurself.mp3", format: "MP3", durationNote: "" },
+      { title: "all dxgs are angels.", src: "music/solitary/alldogsareangels.mp3", format: "MP3", durationNote: "" },
+      { title: "wallace n grxmit.", src: "music/solitary/wallacengromit.mp3", format: "MP3", durationNote: "" },
+      { title: "lacuna's take.", src: "music/solitary/lacunastakesong1.mp3", format: "MP3", durationNote: "" },
+      { title: "xld habits.", src: "music/solitary/oldhabitssong.mp3", format: "MP3", durationNote: "" },
+      { title: "celestrian.", src: "music/solitary/celestriansong.mp3", format: "MP3", durationNote: "" },
+      { title: "let's pretend we're numb.", src: "music/solitary/letspretend.mp3", format: "MP3", durationNote: "" },
+      { title: "cxurage was never crazy.", src: "music/solitary/courage.mp3", format: "MP3", durationNote: "" }
+      
     ]
   },
   {
