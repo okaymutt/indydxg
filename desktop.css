@@ -277,28 +277,52 @@ footer[hidden] {
     }
 }
 /* =========================================
-   MUTTXP // AERO WINDOW EXIT ANIMATION
+   MUTTXP // CENTERED WINDOW ANIMATIONS
    ========================================= */
 
+.app-frame.app-opening,
 .app-frame.app-closing {
-    pointer-events: none;
-    animation: aeroWindowClose .3s ease-in both;
-    transform-origin: center top;
+    transform-origin: center center;
+    will-change: transform, opacity;
 }
 
-@keyframes aeroWindowClose {
+/* Opening */
+.app-frame.app-opening {
+    animation: aeroWindowOpenCentered .35s ease-out both;
+}
+
+/* Closing */
+.app-frame.app-closing {
+    pointer-events: none;
+    animation: aeroWindowCloseCentered .3s ease-in both;
+}
+
+@keyframes aeroWindowOpenCentered {
+    from {
+        opacity: 0;
+        transform: scale(.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes aeroWindowCloseCentered {
     from {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: scale(1);
     }
 
     to {
         opacity: 0;
-        transform: scale(.94) translateY(15px);
+        transform: scale(.92);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .app-frame.app-opening,
     .app-frame.app-closing {
         animation: none;
     }
