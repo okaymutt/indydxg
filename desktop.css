@@ -276,3 +276,30 @@ footer[hidden] {
         animation: none;
     }
 }
+/* =========================================
+   MUTTXP // AERO WINDOW EXIT ANIMATION
+   ========================================= */
+
+.app-frame.app-closing {
+    pointer-events: none;
+    animation: aeroWindowClose .3s ease-in both;
+    transform-origin: center top;
+}
+
+@keyframes aeroWindowClose {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(.94) translateY(15px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-frame.app-closing {
+        animation: none;
+    }
+}
