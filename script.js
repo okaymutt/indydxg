@@ -176,6 +176,15 @@ const releases = [
     year: "2024",
     cover: "images/digicamfx-collage-2026-10-18T08-41-03.jpg",
     tracks: [
+
+      { title: "sxrcerer.", src: "music/hocus%20pocus/sorcerersong.mp3", format: "MP3", durationNote: "" },
+      { title: "wizard's rule.", src: "music/hocus%20pocus/wizardsrulesong.mp3", format: "MP3", durationNote: "" },
+      { title: "synesthesia.", src: "music/hocus%20pocus/synesthesiasong.mp3", format: "MP3", durationNote: "" },
+      { title: "eekkstasis.", src: "music/hocus%20pocus/eekkstasissong.mp3", format: "MP3", durationNote: "" },
+      { title: "gas punch!", src: "music/hocus%20pocus/gaspunchsong.mp3", format: "MP3", durationNote: "" },
+      { title: "kill yxurself.", src: "music/hocus%20pocus/killyourselfsong.mp3", format: "MP3", durationNote: "" },
+      { title: "hxwl.", src: "music/hocus%20pocus/howlsongFINAL.mp3", format: "MP3", durationNote: "" }
+      
     ]
   }
 ];
