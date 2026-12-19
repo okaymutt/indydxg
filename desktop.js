@@ -302,7 +302,10 @@
        .addEventListener("click", () => {
            closeAnimated(movieWindow);
        });
-
+   
+   document.getElementById("movie-back")
+       .addEventListener("click", returnToMovieLibrary);
+   
     /* Extra playback protection */
 
     video.addEventListener("play", () => {
