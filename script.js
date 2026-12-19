@@ -186,7 +186,7 @@ const releases = [
     title: "hocus pocus",
     type: "MIXTAPE",
     year: "2024",
-    cover: "images/hocuspocus.png",
+    cover: "coverarts/hocuspocus.png",
     tracks: [
 
       { title: "sxrcerer.", src: "music/hocus%20pocus/sorcerersong.mp3", format: "MP3", durationNote: "" },
@@ -199,13 +199,17 @@ const releases = [
       
     ]
   }
-
   {
     title: "777",
     type: "EP",
     year: "2024",
     cover: "coverarts/777.png",
     tracks: [
+
+      { title: "+band444band+", src: "music/777/+band444band+.mp3", format: "MP3", durationNote: "" },
+      { title: "+headspace+", src: "music/777/+headspace+.mp3", format: "MP3", durationNote: "" },
+      { title: "+lxckedup+", src: "music/777/+lxckedup+.mp3", format: "MP3", durationNote: "" }
+      
     ]
   }
 ];
