@@ -42,14 +42,14 @@ function glow(x,y,r,inner,outer) {
 
 const impact = 4.97;
 const shots = [
-  [0,    480, 236, 510, -.035, 1, .12],
-  [1.35, 480, 236, 510, -.025, 1, .17],
-  [2.40, 480, 236, 502,  .015, 1, .29],
-  [3.20, 480, 235, 456,  .045, 1, .34],
-  [3.83, 480, 232, 326,  .075, 1, .30],
-  [4.34, 480, 225, 183,  .030, 1, .22],
-  [4.70, 480, 221, 146, 0, 1, .16],
-  [10.45,480, 221, 146, 0, 1, .16]
+    [0,     45,  45, 510, -.035, 1, .12],
+    [1.35,  95,  65, 510, -.025, 1, .17],
+    [2.40, 180, 105, 502,  .015, 1, .29],
+    [3.20, 290, 155, 456,  .045, 1, .34],
+    [3.83, 390, 198, 326,  .075, 1, .30],
+    [4.34, 465, 220, 183,  .030, 1, .22],
+    [4.70, 480, 221, 146,     0, 1, .16],
+    [10.45,480, 221, 146,     0, 1, .16]
 ];
 const logo = new Image();
 logo.src = 'images/muttxp-logo.png';
@@ -170,9 +170,9 @@ function draw(t) {
         offsetX, offsetY
     );
   const [x,y,baseSize,angle,width,unlit] = sampleShot(t);
-  const elapsed = t-impact;
-  const lit = ease(elapsed/.20);
-  const brightness = unlit + (1-unlit)*lit;
+  const elapsed = t - impact;
+  const reveal = elapsed >= 0 ? ease(elapsed / .20) : 0;
+  const brightness = reveal;
   const rebound = elapsed >= 0 ? .12*Math.exp(-elapsed*8)*Math.sin(elapsed*27) : 0;
   const size = baseSize*(1+rebound);
   const exit = 0;
@@ -188,7 +188,9 @@ function draw(t) {
   g.scale(width,1);
   if (logo.complete && logo.naturalWidth) {
     g.shadowColor = 'rgba(255,255,255,.39)';
-    g.shadowBlur = 24*ease((t-.1)/1.6)*(1-ease((t-3.15)/1.4));
+    g.shadowBlur = elapsed >= 0
+        ? 24 * ease(elapsed / .18) * (1 - ease((t - 5.2) / 1.2))
+        : 0;
     if(t>=4.7) {
       g.filter = 'grayscale(1) brightness('+brightness+')';
       g.drawImage(logo,-size/2,-size/2,size,size);
