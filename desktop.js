@@ -333,20 +333,28 @@
         "muttxp-unlocked"
     );
 
-    if (startup && logon && loginButton) {
-
-        setTimeout(() => {
-
-            logon.hidden = false;
-
-            startup.classList.add("startup-exit");
-
-            setTimeout(() => {
-                startup.remove();
-                loginButton.focus();
-            }, 650);
-
-        }, 3000);
+   if (startup && logon && loginButton) {
+   
+       /* Start cinematic boot animation */
+   
+       startup.classList.add("boot-playing");
+   
+       const reducedMotion = window.matchMedia(
+           "(prefers-reduced-motion: reduce)"
+       ).matches;
+   
+       setTimeout(() => {
+   
+           logon.hidden = false;
+   
+           startup.classList.add("startup-exit");
+   
+           setTimeout(() => {
+               startup.remove();
+               loginButton.focus();
+           }, 650);
+   
+       }, reducedMotion ? 1500 : 5600);
 
         loginButton.addEventListener("click", () => {
 
