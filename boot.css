@@ -745,3 +745,16 @@
         display: none;
     }
 }
+/* Synchronized cinematic fade-out */
+
+#startup-screen {
+    transition:
+        opacity .65s ease,
+        visibility .65s ease;
+}
+
+#startup-screen.startup-exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
