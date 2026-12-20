@@ -164,6 +164,22 @@ function draw(t) {
     
     g.fillRect(0, 0, canvas.width, canvas.height);
 
+    const vignette = g.createRadialGradient(
+    canvas.width * .5,
+    canvas.height * .45,
+    Math.min(canvas.width, canvas.height) * .08,
+    canvas.width * .5,
+    canvas.height * .5,
+    Math.max(canvas.width, canvas.height) * .72
+  );
+  
+  vignette.addColorStop(0, 'rgba(0,0,0,0)');
+  vignette.addColorStop(.72, 'rgba(0,0,0,.10)');
+  vignette.addColorStop(1, 'rgba(0,0,0,.42)');
+  
+  g.fillStyle = vignette;
+  g.fillRect(0, 0, canvas.width, canvas.height);
+
     g.setTransform(
         scale, 0,
         0, scale,
@@ -189,14 +205,35 @@ function draw(t) {
   if (logo.complete && logo.naturalWidth) {
     g.shadowColor = 'rgba(255,255,255,.39)';
     g.shadowBlur = elapsed >= 0
-        ? 24 * ease(elapsed / .18) * (1 - ease((t - 5.2) / 1.2))
-        : 0;
-    if(t>=4.7) {
-      g.filter = 'grayscale(1) brightness('+brightness+')';
-      g.drawImage(logo,-size/2,-size/2,size,size);
+      ? 20 * ease(elapsed / .18)
+      : 10 * ease((t - 1.2) / 1.2) * (1 - ease((t - 4.2) / .8));
+  
+    if (t >= 4.7) {
+      g.filter = 'grayscale(1) brightness(' + brightness + ')';
+      g.drawImage(logo, -size / 2, -size / 2, size, size);
     } else {
-      g.shadowBlur=0;
-      drawBadge(size,brightness,t);
+      drawBadge(size, brightness, t);
+    }
+  
+    const sheen = clamp((t - 1.3) / 1.35) * (1 - ease((t - 4.55) / .65));
+    if (sheen > 0) {
+      const shine = g.createLinearGradient(
+        -size * .95, -size * .35,
+         size * .95,  size * .35
+      );
+  
+      shine.addColorStop(0, 'rgba(255,255,255,0)');
+      shine.addColorStop(.42, 'rgba(255,255,255,0)');
+      shine.addColorStop(.50, 'rgba(255,255,255,' + (.10 + .18 * sheen) + ')');
+      shine.addColorStop(.58, 'rgba(255,255,255,0)');
+      shine.addColorStop(1, 'rgba(255,255,255,0)');
+  
+      g.save();
+      g.globalCompositeOperation = 'screen';
+      g.rotate(-.58 + .18 * Math.sin(t * 1.7));
+      g.fillStyle = shine;
+      g.fillRect(-size, -size, size * 2, size * 2);
+      g.restore();
     }
   }
   g.restore();
@@ -216,35 +253,78 @@ function draw(t) {
     beam.addColorStop(1,'transparent');
     g.restore();
   }
-  const approachStart = 4.30;
-  if(t>=approachStart && elapsed<.92) {
-    const approach = clamp((t-approachStart)/(impact-approachStart));
-    const spring = 1-Math.exp(-Math.max(0,elapsed)*5.7);
-    const radius = elapsed<0 ? 75+192*Math.pow(1-approach,1.7) : 75+165*spring;
-    const alpha = elapsed<0 ? ease(approach*3)*(.29+.52*approach) : .92*(1-ease(elapsed/.92));
-    const ringY = y-33*(1-approach);
+  const ringLeadIn = 4.18;
+  const ringLength = 1.05;
+  
+  if (t >= ringLeadIn && t < ringLeadIn + ringLength) {
+    const ringT = clamp((t - ringLeadIn) / ringLength);
+    const preImpact = t < impact;
+    const spinPhase = preImpact
+      ? ease(clamp((t - ringLeadIn) / (impact - ringLeadIn)))
+      : ease(clamp((t - impact) / .72));
+  
+    const ringY = y - 18 + 10 * spinPhase;
+  
+    let radius;
+    let alpha;
+    let lineWidth;
+    let spin;
+    let squash;
+  
+    if (preImpact) {
+      radius = 44 + 32 * spinPhase;
+      alpha = .08 + .78 * spinPhase;
+      lineWidth = 2.5 + 2.6 * spinPhase;
+      spin = (-1.05 + 2.25 * spinPhase) * Math.PI;
+      squash = .72 + .18 * spinPhase;
+    } else {
+      const burst = ease(clamp((t - impact) / .72));
+      radius = 76 + 155 * burst;
+      alpha = .92 * (1 - burst);
+      lineWidth = 5.2 - 3.6 * burst;
+      spin = (1.25 + 2.6 * burst) * Math.PI;
+      squash = .90 + .10 * (1 - burst);
+    }
+  
     g.save();
-    g.strokeStyle='rgba(255,255,255,'+alpha+')';
-    g.lineWidth=elapsed<0 ? 3.5+2.5*approach : 6-3*spring;
-    g.shadowColor='#fff';
-    g.shadowBlur=18;
+    g.translate(x, ringY);
+    g.rotate(spin);
+    g.scale(1, squash);
+  
+    g.strokeStyle = 'rgba(255,255,255,' + alpha + ')';
+    g.lineWidth = lineWidth;
+    g.shadowColor = '#fff';
+    g.shadowBlur = 16 + 12 * alpha;
+  
     g.beginPath();
-    g.ellipse(x,ringY,radius,radius*(.84+.16*approach),0,0,Math.PI*2);
+    g.ellipse(0, 0, radius, radius, 0, 0, Math.PI * 2);
     g.stroke();
+  
     g.restore();
   }
-  if(elapsed>=0 && elapsed<.42) {
-    wash(x,y,180,.72*Math.exp(-elapsed*10)*ease(elapsed/.035));
+  if (elapsed >= 0 && elapsed < .55) {
+    const pulse = Math.exp(-elapsed * 6.8);
+    wash(x, y, 120, .34 * pulse);
+    wash(x, y, 210, .20 * pulse);
   }
   g.save();
-  g.globalAlpha=ease((elapsed-.12)/.65);
-  g.textAlign='center';
+  
+  const textReveal = ease((elapsed - .55) / .42);
+  
+  g.globalAlpha = textReveal;
+  g.textAlign = 'center';
+  
+  g.shadowColor = 'rgba(255,255,255,.18)';
+  g.shadowBlur = 10 * textReveal;
+  
   g.fillStyle = '#ffffff';
   g.font = '600 62px system-ui';
-  g.fillText('[MUTTXP]ᵀᴹ',480,363);
+  g.fillText('MUTT XP', 480, 363);
+  
   g.fillStyle = '#bbbbbb';
-  g.font='500 13px system-ui';
-  g.fillText('P E R S X N A L   M E D I A   S Y S T E M',480,395);
+  g.font = '500 13px system-ui';
+  g.fillText('P E R S X N A L   M E D I A   S Y S T E M', 480, 395);
+  
   g.restore();
   if (exit>0) {
     g.save();
