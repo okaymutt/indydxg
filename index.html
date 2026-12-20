@@ -514,13 +514,13 @@
   <script src="https://unpkg.com/butterchurn-presets@3.0.0-beta.4/dist/base.min"></script>
 
   <!-- Existing music player and library -->
-  <script src="script.js"></script>
-  <script src="library-ui.js"></script>
+  <script src="script"></script>
+  <script src="library-ui"></script>
 
   <!-- MilkDrop engine -->
   <script type="module">
     import butterchurn from
-      "https://unpkg.com/butterchurn@3.0.0-beta.5/dist/butterchurn.js";
+      "https://unpkg.com/butterchurn@3.0.0-beta.5/dist/butterchurn";
 
     const audio = document.getElementById("audio");
     const canvas = document.getElementById("milkdrop-canvas");
@@ -706,7 +706,7 @@
     syncVisualizerBorder();
   </script>
 
-  <script src="boot-animation.js?v=6"></script>
+  <script src="boot-animation?v=7"></script>
   <script src="desktop.js?v=6"></script>
 
 </body>
