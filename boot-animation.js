@@ -5,6 +5,32 @@ const startup = document.getElementById('startup-screen');
 const g = canvas?.getContext('2d');
 if (!g || !sound || !startup) return;
 const duration = 11.45;
+  /* Responsive full-screen rendering */
+  
+  function resizeBootCanvas() {
+  
+      const ratio = Math.min(
+          window.devicePixelRatio || 1,
+          2
+      );
+  
+      canvas.width = Math.round(
+          window.innerWidth * ratio
+      );
+  
+      canvas.height = Math.round(
+          window.innerHeight * ratio
+      );
+  
+  }
+  
+  resizeBootCanvas();
+  
+  window.addEventListener(
+      'resize',
+      resizeBootCanvas
+  );
+  
 const clamp = x => Math.max(0, Math.min(1, x));
 function ease(x) { x = clamp(x); return x*x*(3-2*x); }
 function glow(x,y,r,inner,outer) {
@@ -109,6 +135,32 @@ function drawBadge(size, brightness, t) {
   g.restore();
 }
 function draw(t) {
+
+    const scale = Math.min(
+        canvas.width / 960,
+        canvas.height / 540
+    );
+
+    const offsetX = (canvas.width - 960 * scale) / 2;
+    const offsetY = (canvas.height - 540 * scale) / 2;
+
+    g.setTransform(1, 0, 0, 1, 0, 0);
+
+    const background = Math.round(
+        8 + 165 * ease((t - .45) / 3.71)
+        - 25 * ease((t - 5.0) / 1.5)
+    );
+
+    g.fillStyle =
+        `rgb(${background},${background},${background})`;
+
+    g.fillRect(0, 0, canvas.width, canvas.height);
+
+    g.setTransform(
+        scale, 0,
+        0, scale,
+        offsetX, offsetY
+    );
   const [x,y,baseSize,angle,width,unlit] = sampleShot(t);
   const elapsed = t-impact;
   const lit = ease(elapsed/.20);
@@ -267,18 +319,8 @@ window.MUTTXPBootAnimation = {
         sound.hidden = true;
       }
     }
-    if (AudioContextClass) {
-      try {
-        audio = new AudioContextClass();
-        if (audio.state === 'running') scheduleSound();
-        else {
-          sound.hidden = false;
-          sound.addEventListener('click', enableSound);
-        }
-      } catch {
-        sound.hidden = true;
-      }
-    }
+    
+    sound.hidden = true;
 
     return new Promise(resolve => {
       let frame;
