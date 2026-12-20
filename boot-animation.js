@@ -357,7 +357,7 @@ function draw(t) {
 
     g.fillStyle = '#ffffff';
     g.font = '600 62px system-ui';
-    g.fillText('MUTT XP', 480, 363);
+    g.fillText('[MUTTXP]ᵀᴹ', 480, 363);
 
     g.fillStyle = '#bbbbbb';
     g.font = '500 13px system-ui';
