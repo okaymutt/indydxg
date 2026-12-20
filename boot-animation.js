@@ -42,14 +42,14 @@ function glow(x,y,r,inner,outer) {
 
 const impact = 4.97;
 const shots = [
-    [0,     45,  45, 510, -.035, 1, .12],
-    [1.35,  95,  65, 510, -.025, 1, .17],
-    [2.40, 180, 105, 502,  .015, 1, .29],
-    [3.20, 290, 155, 456,  .045, 1, .34],
-    [3.83, 390, 198, 326,  .075, 1, .30],
-    [4.34, 465, 220, 183,  .030, 1, .22],
-    [4.70, 480, 221, 146,     0, 1, .16],
-    [10.45,480, 221, 146,     0, 1, .16]
+    [0,     480, 236, 510, -.035, 1, .12],
+    [1.35,  480, 236, 510, -.025, 1, .17],
+    [2.40,  480, 236, 502,  .015, 1, .29],
+    [3.20,  480, 235, 456,  .045, 1, .34],
+    [3.83,  480, 232, 326,  .075, 1, .30],
+    [4.34,  480, 225, 183,  .030, 1, .22],
+    [4.70,  480, 221, 146,     0, 1, .16],
+    [10.45, 480, 221, 146,     0, 1, .16]
 ];
 const logo = new Image();
 logo.src = 'images/muttxp-logo.png';
@@ -60,9 +60,29 @@ function sampleShot(t) {
   const u = (t-a[0])/(b[0]-a[0]);
   return a.slice(1).map((value,i) => value+(b[i+1]-value)*u);
 }
-function wash(x,y,r,alpha) {
-  g.fillStyle=glow(x,y,r,'rgba(255,255,255,'+alpha+')','rgba(255,255,255,0)');
-  g.fillRect(0,0,960,540);
+function wash(x, y, r, alpha) {
+
+    const scale = Math.min(
+        canvas.width / 960,
+        canvas.height / 540
+    );
+
+    const extraX = (canvas.width / scale - 960) / 2;
+    const extraY = (canvas.height / scale - 540) / 2;
+
+    g.fillStyle = glow(
+        x, y, r,
+        'rgba(255,255,255,' + alpha + ')',
+        'rgba(255,255,255,0)'
+    );
+
+    g.fillRect(
+        -extraX,
+        -extraY,
+        960 + extraX * 2,
+        540 + extraY * 2
+    );
+
 }
 
 function drawBadge(size, brightness, t) {
@@ -134,7 +154,10 @@ function drawBadge(size, brightness, t) {
   }
   g.restore();
 }
+
 function draw(t) {
+
+    /* Responsive full-screen rendering */
 
     const scale = Math.min(
         canvas.width / 960,
@@ -145,7 +168,9 @@ function draw(t) {
     const offsetY = (canvas.height - 540 * scale) / 2;
 
     g.setTransform(1, 0, 0, 1, 0, 0);
-    
+
+    /* Dark cinematic background */
+
     const gradient = g.createRadialGradient(
         canvas.width * .5,
         canvas.height * .43,
@@ -154,194 +179,197 @@ function draw(t) {
         canvas.height * .43,
         Math.max(canvas.width, canvas.height) * .65
     );
-    
+
     gradient.addColorStop(0, '#454545');
     gradient.addColorStop(.25, '#252525');
     gradient.addColorStop(.55, '#101010');
     gradient.addColorStop(1, '#000000');
-    
-    g.fillStyle = gradient;
-    
-    g.fillRect(0, 0, canvas.width, canvas.height);
 
-    const vignette = g.createRadialGradient(
-    canvas.width * .5,
-    canvas.height * .45,
-    Math.min(canvas.width, canvas.height) * .08,
-    canvas.width * .5,
-    canvas.height * .5,
-    Math.max(canvas.width, canvas.height) * .72
-  );
-  
-  vignette.addColorStop(0, 'rgba(0,0,0,0)');
-  vignette.addColorStop(.72, 'rgba(0,0,0,.10)');
-  vignette.addColorStop(1, 'rgba(0,0,0,.42)');
-  
-  g.fillStyle = vignette;
-  g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = gradient;
+    g.fillRect(0, 0, canvas.width, canvas.height);
 
     g.setTransform(
         scale, 0,
         0, scale,
         offsetX, offsetY
     );
-  const [x,y,baseSize,angle,width,unlit] = sampleShot(t);
-  const elapsed = t - impact;
-  const reveal = elapsed >= 0 ? ease(elapsed / .20) : 0;
-  const brightness = reveal;
-  const rebound = elapsed >= 0 ? .12*Math.exp(-elapsed*8)*Math.sin(elapsed*27) : 0;
-  const size = baseSize*(1+rebound);
-  const exit = 0;
-  wash(
-      250 + 230 * ease(t / 4.5),
-      72 + 146 * ease(t / 4.7),
-      440,
-      .04 + .08 * ease((t - .8) / 3.5)
-  );
-  g.save();
-  g.translate(x,y);
-  g.rotate(angle);
-  g.scale(width,1);
-  if (logo.complete && logo.naturalWidth) {
-    g.shadowColor = 'rgba(255,255,255,.39)';
-    g.shadowBlur = elapsed >= 0
-      ? 20 * ease(elapsed / .18)
-      : 10 * ease((t - 1.2) / 1.2) * (1 - ease((t - 4.2) / .8));
-  
-    if (t >= 4.7) {
-      g.filter = 'grayscale(1) brightness(' + brightness + ')';
-      g.drawImage(logo, -size / 2, -size / 2, size, size);
-    } else {
-      drawBadge(size, brightness, t);
-    }
-  
-    const sheen = clamp((t - 1.3) / 1.35) * (1 - ease((t - 4.55) / .65));
-    if (sheen > 0) {
-      const shine = g.createLinearGradient(
-        -size * .95, -size * .35,
-         size * .95,  size * .35
-      );
-  
-      shine.addColorStop(0, 'rgba(255,255,255,0)');
-      shine.addColorStop(.42, 'rgba(255,255,255,0)');
-      shine.addColorStop(.50, 'rgba(255,255,255,' + (.10 + .18 * sheen) + ')');
-      shine.addColorStop(.58, 'rgba(255,255,255,0)');
-      shine.addColorStop(1, 'rgba(255,255,255,0)');
-  
-      g.save();
-      g.globalCompositeOperation = 'screen';
-      g.rotate(-.58 + .18 * Math.sin(t * 1.7));
-      g.fillStyle = shine;
-      g.fillRect(-size, -size, size * 2, size * 2);
-      g.restore();
-    }
-  }
-  g.restore();
-  const sweep = ease((t-1.44)/.35)*(1-ease((t-3.57)/.52));
-  if (sweep > 0) {
+
+    /* Original animation timing */
+
+    const [x, y, baseSize, angle, width, unlit] = sampleShot(t);
+
+    const elapsed = t - impact;
+    const lit = ease(elapsed / .20);
+    const brightness = unlit + (1 - unlit) * lit;
+
+    const rebound = elapsed >= 0
+        ? .12 * Math.exp(-elapsed * 8) * Math.sin(elapsed * 27)
+        : 0;
+
+    const size = baseSize * (1 + rebound);
+
+    /* Subtle atmospheric lighting */
+
+    wash(
+        250 + 230 * ease(t / 4.5),
+        72 + 146 * ease(t / 4.7),
+        440,
+        .04 + .08 * ease((t - .8) / 3.5)
+    );
+
+    /* Original 3D MUTTXP emblem */
+
     g.save();
-    g.globalCompositeOperation='screen';
-    const sx = 710-637*clamp((t-1.66)/2.04);
-    const sy = 244+57*Math.sin((t-1.72)*2.3);
-    wash(sx,sy,215,.51*sweep);
-    wash(sx,sy,77,.66*sweep);
-    g.translate(sx,sy);
-    g.rotate(-.91+.24*(t-2));
-    const beam=g.createLinearGradient(0,-18,0,18);
-    beam.addColorStop(0,'transparent');
-    beam.addColorStop(.5,'rgba(255,255,255,'+(.54*sweep)+')');
-    beam.addColorStop(1,'transparent');
-    g.restore();
-  }
-  const ringLeadIn = 4.18;
-  const ringLength = 1.05;
-  
-  if (t >= ringLeadIn && t < ringLeadIn + ringLength) {
-    const ringT = clamp((t - ringLeadIn) / ringLength);
-    const preImpact = t < impact;
-    const spinPhase = preImpact
-      ? ease(clamp((t - ringLeadIn) / (impact - ringLeadIn)))
-      : ease(clamp((t - impact) / .72));
-  
-    const ringY = y - 18 + 10 * spinPhase;
-  
-    let radius;
-    let alpha;
-    let lineWidth;
-    let spin;
-    let squash;
-  
-    if (preImpact) {
-      radius = 44 + 32 * spinPhase;
-      alpha = .08 + .78 * spinPhase;
-      lineWidth = 2.5 + 2.6 * spinPhase;
-      spin = (-1.05 + 2.25 * spinPhase) * Math.PI;
-      squash = .72 + .18 * spinPhase;
-    } else {
-      const burst = ease(clamp((t - impact) / .72));
-      radius = 76 + 155 * burst;
-      alpha = .92 * (1 - burst);
-      lineWidth = 5.2 - 3.6 * burst;
-      spin = (1.25 + 2.6 * burst) * Math.PI;
-      squash = .90 + .10 * (1 - burst);
-    }
-  
-    g.save();
-    g.translate(x, ringY);
-    g.rotate(spin);
-    g.scale(1, squash);
-  
-    g.strokeStyle = 'rgba(255,255,255,' + alpha + ')';
-    g.lineWidth = lineWidth;
-    g.shadowColor = '#fff';
-    g.shadowBlur = 16 + 12 * alpha;
-  
-    g.beginPath();
-    g.ellipse(0, 0, radius, radius, 0, 0, Math.PI * 2);
-    g.stroke();
-  
-    g.restore();
-  }
-  if (elapsed >= 0 && elapsed < .55) {
-    const pulse = Math.exp(-elapsed * 6.8);
-    wash(x, y, 120, .34 * pulse);
-    wash(x, y, 210, .20 * pulse);
-  }
-  g.save();
-  
-  const textReveal = ease((elapsed - .55) / .42);
-  
-  g.globalAlpha = textReveal;
-  g.textAlign = 'center';
-  
-  g.shadowColor = 'rgba(255,255,255,.18)';
-  g.shadowBlur = 10 * textReveal;
-  
-  g.fillStyle = '#ffffff';
-  g.font = '600 62px system-ui';
-  g.fillText('MUTT XP', 480, 363);
-  
-  g.fillStyle = '#bbbbbb';
-  g.font = '500 13px system-ui';
-  g.fillText('P E R S X N A L   M E D I A   S Y S T E M', 480, 395);
-  
-  g.restore();
-  if (exit>0) {
-    g.save();
-    g.globalAlpha=exit;
-    g.fillStyle='#424242';g.fillRect(0,0,960,540);
-    wash(475,159,460,.76);
-    const floor=g.createLinearGradient(0,303,0,540);
-    floor.addColorStop(0,'#777');floor.addColorStop(.38,'#3c3c3c');floor.addColorStop(1,'#191919');
-    g.fillStyle=floor;
-    g.beginPath();g.moveTo(0,333);g.quadraticCurveTo(480,258,960,333);
-    g.lineTo(960,540);g.lineTo(0,540);g.closePath();g.fill();
+    g.translate(x, y);
+    g.rotate(angle);
+    g.scale(width, 1);
+
     if (logo.complete && logo.naturalWidth) {
-      g.filter='grayscale(1)';
-      g.drawImage(logo,845,426,40,40);
+
+        g.shadowColor = 'rgba(255,255,255,.39)';
+
+        g.shadowBlur =
+            24 * ease((t - .1) / 1.6)
+            * (1 - ease((t - 3.15) / 1.4));
+
+        if (t >= 4.7) {
+
+            g.filter =
+                'grayscale(1) brightness(' + brightness + ')';
+
+            g.drawImage(
+                logo,
+                -size / 2,
+                -size / 2,
+                size,
+                size
+            );
+
+        } else {
+
+            g.shadowBlur = 0;
+            drawBadge(size, brightness, t);
+
+        }
+
     }
+
     g.restore();
-  }
+
+    /* Original light sweep, without the white beam */
+
+    const sweep =
+        ease((t - 1.44) / .35)
+        * (1 - ease((t - 3.57) / .52));
+
+    if (sweep > 0) {
+
+        g.save();
+
+        g.globalCompositeOperation = 'screen';
+
+        const sx =
+            710 - 637 * clamp((t - 1.66) / 2.04);
+
+        const sy =
+            244 + 57 * Math.sin((t - 1.72) * 2.3);
+
+        wash(sx, sy, 215, .51 * sweep);
+        wash(sx, sy, 77, .66 * sweep);
+
+        g.restore();
+
+    }
+
+    /* Original circular energy ring */
+
+    const approachStart = 4.30;
+
+    if (t >= approachStart && elapsed < .92) {
+
+        const approach = clamp(
+            (t - approachStart) /
+            (impact - approachStart)
+        );
+
+        const spring =
+            1 - Math.exp(-Math.max(0, elapsed) * 5.7);
+
+        const radius = elapsed < 0
+            ? 75 + 192 * Math.pow(1 - approach, 1.7)
+            : 75 + 165 * spring;
+
+        const alpha = elapsed < 0
+            ? ease(approach * 3) * (.29 + .52 * approach)
+            : .92 * (1 - ease(elapsed / .92));
+
+        const ringY = y - 33 * (1 - approach);
+
+        g.save();
+
+        g.strokeStyle =
+            'rgba(255,255,255,' + alpha + ')';
+
+        g.lineWidth = elapsed < 0
+            ? 3.5 + 2.5 * approach
+            : 6 - 3 * spring;
+
+        g.shadowColor = '#fff';
+        g.shadowBlur = 18;
+
+        g.beginPath();
+
+        g.ellipse(
+            x,
+            ringY,
+            radius,
+            radius * (.84 + .16 * approach),
+            0,
+            0,
+            Math.PI * 2
+        );
+
+        g.stroke();
+        g.restore();
+
+    }
+
+    /* Original impact glow */
+
+    if (elapsed >= 0 && elapsed < .42) {
+
+        wash(
+            x,
+            y,
+            180,
+            .72 * Math.exp(-elapsed * 10)
+            * ease(elapsed / .035)
+        );
+
+    }
+
+    /* Original text reveal with white lettering */
+
+    g.save();
+
+    g.globalAlpha = ease((elapsed - .12) / .65);
+    g.textAlign = 'center';
+
+    g.fillStyle = '#ffffff';
+    g.font = '600 62px system-ui';
+    g.fillText('MUTT XP', 480, 363);
+
+    g.fillStyle = '#bbbbbb';
+    g.font = '500 13px system-ui';
+
+    g.fillText(
+        'P E R S X N A L   M E D I A   S Y S T E M',
+        480,
+        395
+    );
+
+    g.restore();
+
 }
 
 function soundtrack(audio, at) {
