@@ -1,0 +1,55 @@
+#startup-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #080808;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    transition: opacity .55s ease, visibility .55s ease;
+}
+
+#startup-screen.startup-exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#startup-canvas {
+    display: none;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+}
+
+#startup-screen.boot-playing #startup-canvas { display: block; }
+#startup-screen.boot-playing .boot-fallback { display: none; }
+
+.boot-fallback {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+.boot-fallback img { width: min(25vw, 140px); height: auto; }
+
+#startup-sound {
+    position: absolute;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    padding: .6rem .85rem;
+    border: 1px solid #ccc;
+    border-radius: .35rem;
+    background: #141414;
+    color: #eee;
+    font: inherit;
+    cursor: pointer;
+}
+
+#startup-sound[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    #startup-screen { transition: none; }
+}

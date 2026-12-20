@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="description" content="indydxg music archive — releases, tracks, and sounds.">
+
+  <title>muttXP</title>
+
+  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="library-ui.css?v=30">
+  <link rel="stylesheet" href="desktop.css?v=1">
+  <link rel="stylesheet" href="boot.css?v=5">
+
+  <style>
+    /* ===== MONOCHROME MILKDROP PANE ===== */
+
+    #visualizer {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: #000;
+      border: 2px solid #555;
+      box-sizing: border-box;
+    }
+
+    #milkdrop-canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      filter: grayscale(1) contrast(1.12);
+      z-index: 1;
+    }
+
+    /* No artwork or GIF over the MilkDrop canvas */
+    #visualizer-gif,
+    #visualizer-cover {
+      display: none !important;
+    }
+
+    .visualizer-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Hide all preset names and status text */
+    #milkdrop-status {
+      display: none !important;
+    }
+
+    /* ===== MOVING RAINBOW BORDER ===== */
+
+    #visualizer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      z-index: 5;
+      pointer-events: none;
+
+      background: linear-gradient(
+        90deg,
+        #ff1744,
+        #ff9100,
+        #ffee58,
+        #00e676,
+        #00e5ff,
+        #2979ff,
+        #d500f9,
+        #ff1744
+      );
+
+      background-size: 300% 100%;
+      background-position: 0% 50%;
+
+      opacity: 0;
+      transition: opacity .25s ease;
+
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+
+    /* Border animates only during playback */
+    #visualizer.is-playing::after {
+      opacity: 1;
+      animation: rainbow-border-flow 4s linear infinite;
+    }
+
+    @keyframes rainbow-border-flow {
+      from {
+        background-position: 0% 50%;
+      }
+
+      to {
+        background-position: 300% 50%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #visualizer.is-playing::after {
+        animation-duration: 12s;
+      }
+    }
+
+  </style>
+</head>
+
+<body id="top">
+
+    <!-- MUTTXP CINEMATIC STARTUP -->
+  <div id="startup-screen" role="region" aria-label="Starting muttXP">
+    <div class="boot-fallback" role="status">
+      <img src="images/muttxp-logo.png" alt="">
+      <span>MUTT XP</span>
+    </div>
+    <canvas id="startup-canvas" width="960" height="540" aria-hidden="true"></canvas>
+    <button id="startup-sound" type="button" hidden>Enable boot sound</button>
+  </div>
+  <!-- END MUTTXP STARTUP SCREEN -->
+  
+
+    <!-- MUTTXP LOGON SCREEN -->
+  
+  <div id="logon-screen" class="logon-screen" hidden>
+  
+      <div class="logon-content">
+  
+          <div class="logon-avatar">
+              <img src="images/qxw5Pi.jpeg" alt="Profile picture">
+          </div>
+  
+          <div class="logon-username">
+              indydxg
+          </div>
+  
+          <div class="logon-status">
+              Locked
+          </div>
+  
+          <button id="logon-button">
+              Log in ➜
+          </button>
+  
+      </div>
+  
+      <div class="logon-branding">
+          times infinity© | MUTTXPᵀᴹ
+      </div>
+  
+  </div>
+  
+  <!-- END MUTTXP LOGON SCREEN -->
+
+  <!-- MUTTXP DESKTOP -->
+  
+  <div id="desktop-launcher" hidden>
+  
+      <div class="desktop-icons">
+  
+          <button class="desktop-icon" id="open-media">
+              <span class="desktop-icon-image">♫</span>
+              <span>media player!</span>
+          </button>
+  
+          <button class="desktop-icon" id="open-movie">
+              <span class="desktop-icon-image">▶</span>
+              <span>mxvie player!</span>
+          </button>
+  
+      </div>
+  
+      <div class="desktop-branding">
+          times infinity© [MUTTXP]ᵀᴹ
+      </div>
+  
+  </div>
+  
+  <main class="app-frame" id="media-window" hidden>
+
+    <header class="titlebar">
+      <span class="app-icon" aria-hidden="true">▶</span>
+      <span>MUTTXPᵀᴹ media player</span>
+      <div class="window-buttons">
+          <i aria-hidden="true">_</i>
+          <i aria-hidden="true">□</i>
+          <button class="app-close" id="close-media"
+              aria-label="Close media player">×</button>
+      </div>
+    </header>
+
+    <div class="menu-bar" aria-label="Player menus">
+      <span>File</span>
+      <span>View</span>
+      <span>Play</span>
+      <span>Txxls</span>
+      <span>Help</span>
+    </div>
+
+    <div class="player-shell">
+
+      <div class="modebar">
+        <span class="mode-orb">‹</span>
+        <span class="mode-select">♫ &nbsp; greatest hits XNLY <b>⌄</b></span>
+      </div>
+
+      <div class="player-layout">
+
+        <aside class="sidebar" aria-label="Music archive sections">
+          <a class="selected" href="#releases">//nxw<br>playing</a>
+          <a href="#releases">//media<br>library</a>
+          <a href="#releases">//music<br>archive</a>
+          <a href="#links">//xnline<br>music</a>
+          <div class="sidebar-mark">♫</div>
+        </aside>
+
+        <div class="main-pane">
+
+          <section class="now-playing" aria-label="Audio player">
+
+            <div class="visualizer" id="visualizer">
+              <canvas
+                id="milkdrop-canvas"
+                aria-label="Audio-reactive MilkDrop visualizer"
+              ></canvas>
+
+              <img
+                id="visualizer-gif"
+                src="images/go-kitty-go.gif"
+                alt=""
+                hidden
+              >
+
+              <img id="visualizer-cover" alt="" hidden>
+
+              <div class="visualizer-overlay"></div>
+
+              <div id="milkdrop-status">
+                indy's_dream.exe
+              </div>
+            </div>
+
+            <aside class="now-info">
+              <div class="now-info-heading">Nxw Playing</div>
+
+              <div class="mini-cover" id="mini-cover">
+                <img
+                  src="coverarts/20240822_062320_Untitled_Artwork(1).png"
+                  alt=""
+                >
+              </div>
+
+              <div class="track-meta">
+                <div class="eyebrow" id="now-release">
+                  INDYDXG // AUDIX
+                </div>
+
+                <h1 id="now-title">chxxse a sxng!</h1>
+
+                <p id="now-detail">
+                  pick sxmething frxm the archive belxw
+                </p>
+              </div>
+
+              <div class="player-status" id="player-state">
+                "the beat gx xff???"
+              </div>
+            </aside>
+
+          </section>
+
+          <div class="track-strip">
+            <span id="format-label">MP3 / WAV</span>
+            <span>indydxg music archive</span>
+          </div>
+
+          <div class="timeline">
+            <span id="current-time">00:00</span>
+
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Seek through track"
+              disabled
+            >
+
+            <span id="duration">00:00</span>
+          </div>
+
+          <div class="control-deck">
+            <button
+              class="transport-button small"
+              type="button"
+              aria-label="Previous track"
+              disabled
+            >◀◀</button>
+
+            <button
+              id="play-button"
+              class="transport-button play-button"
+              type="button"
+              aria-label="Play or pause"
+              disabled
+            >▶</button>
+
+            <button
+              class="transport-button small"
+              type="button"
+              aria-label="Stop"
+              disabled
+            >■</button>
+
+            <button
+              class="transport-button small"
+              type="button"
+              aria-label="Next track"
+              disabled
+            >▶▶</button>
+
+            <span class="deck-divider"></span>
+
+            <label for="volume">VXL</label>
+
+            <input
+              id="volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="1"
+              aria-label="Volume"
+            >
+
+            <span class="deck-spacer"></span>
+            <span class="deck-badge" aria-hidden="true">♫</span>
+          </div>
+
+          <audio id="audio" preload="metadata"></audio>
+
+        </div>
+      </div>
+
+      <section id="releases" class="library-panel">
+
+        <div class="library-heading">
+          <span>DISCXGRAPHY</span>
+          <span id="release-count">00</span>
+        </div>
+
+        <div class="library-tabs" role="tablist" aria-label="Release categories">
+
+          <button
+            id="singles-tab"
+            class="library-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="singles-view"
+          >☆singles☆</button>
+
+          <button
+            id="projects-tab"
+            class="library-tab active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="projects-view"
+          >☆prxjects☆</button>
+
+        </div>
+
+        <div
+          id="singles-view"
+          class="library-view"
+          role="tabpanel"
+          aria-labelledby="singles-tab"
+          hidden
+        >
+          <div class="library-subhead">
+            <span>indydxg / SINGLES</span>
+            <span>PUBLIC RELEASES</span>
+          </div>
+
+          <div id="release-list" class="release-list"></div>
+        </div>
+
+        <div
+          id="projects-view"
+          class="library-view"
+          role="tabpanel"
+          aria-labelledby="projects-tab"
+        >
+          <div class="library-subhead">
+            <span>indydxg / PRXJECTS</span>
+            <span>ALBUMS + EPS</span>
+          </div>
+
+          <div id="project-grid" class="project-grid"></div>
+
+          <div id="project-detail" class="project-detail" hidden>
+            <button
+              id="back-to-projects"
+              class="back-button"
+              type="button"
+            >‹ BACK TX prxjects</button>
+
+            <div id="project-content"></div>
+          </div>
+        </div>
+
+        <p class="edit-note">
+          thx fxr listening :3 &gt;:3 x3 · public releases xnly
+        </p>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MUTTXP MOVIE PLAYER -->
+  
+  <section class="app-frame" id="movie-window" hidden>
+  
+      <header class="titlebar">
+  
+          <span class="app-icon">▶</span>
+          <span>MUTTXPᵀᴹ mxvie player</span>
+  
+          <div class="window-buttons">
+              <i aria-hidden="true">_</i>
+              <i aria-hidden="true">□</i>
+              <button class="app-close" id="close-movie"
+                  aria-label="Close movie player">×</button>
+          </div>
+  
+      </header>
+  
+      <div class="menu-bar">
+          <span>File</span>
+          <span>View</span>
+          <span>Play</span>
+          <span>Help</span>
+      </div>
+  
+      <div class="movie-shell">
+  
+          <!-- VIDEO LIBRARY -->
+  
+          <div id="movie-library">
+  
+              <div class="movie-heading">
+                  VISUAL ARCHIVE
+              </div>
+  
+              <div class="movie-grid" id="movie-grid">
+              </div>
+  
+          </div>
+  
+          <!-- VIDEO PLAYBACK -->
+  
+          <div id="movie-playback" hidden>
+  
+              <button class="back-button" id="movie-back">
+                  ‹ BACK TX VISUALS
+              </button>
+  
+              <div class="movie-heading" id="movie-title">
+                  chxxse a visual!
+              </div>
+  
+              <video
+                  id="movie-video"
+                  controls
+                  playsinline
+                  preload="metadata">
+              </video>
+  
+              <div class="movie-description" id="movie-description">
+              </div>
+  
+          </div>
+  
+      </div>
+  
+  </section>
+  
+  <!-- END MUTTXP MOVIE PLAYER -->
+
+  <footer id="links" hidden>
+    <a href="https://indydxg.itch.io/">itch.io</a>
+    <span>© <span id="year"></span> times infinity</span>
+    <a href="https://timesinfinity.xyz">website</a>
+  </footer>
+
+  <!-- MilkDrop preset library -->
+  <script src="https://unpkg.com/butterchurn-presets@3.0.0-beta.4/dist/base.min.js"></script>
+
+  <!-- Existing music player and library -->
+  <script src="script.js"></script>
+  <script src="library-ui.js"></script>
+
+  <!-- MilkDrop engine -->
+  <script type="module">
+    import butterchurn from
+      "https://unpkg.com/butterchurn@3.0.0-beta.5/dist/butterchurn.js";
+
+    const audio = document.getElementById("audio");
+    const canvas = document.getElementById("milkdrop-canvas");
+    const pane = document.getElementById("visualizer");
+    const status = document.getElementById("milkdrop-status");
+
+    let audioContext = null;
+    let audioSource = null;
+    let audioDelay = null;
+    let visualizer = null;
+    let animationFrame = null;
+    let presetTimer = null;
+    let presetNames = [];
+    let presetIndex = -1;
+    let initialized = false;
+
+    function setStatus(message) {
+      status.textContent = message;
+    }
+
+    /* Keep border synced to playback state */
+    function syncVisualizerBorder() {
+      pane.classList.toggle(
+        "is-playing",
+        !audio.paused && !audio.ended
+      );
+    }
+
+    audio.addEventListener("play", syncVisualizerBorder);
+    audio.addEventListener("pause", syncVisualizerBorder);
+    audio.addEventListener("ended", syncVisualizerBorder);
+
+    function resizeVisualizer() {
+      if (!visualizer) return;
+
+      const rect = pane.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      visualizer.setRendererSize(
+        Math.round(rect.width * ratio),
+        Math.round(rect.height * ratio)
+      );
+    }
+
+    function renderFrame() {
+      if (!visualizer || audio.paused || audio.ended) {
+        animationFrame = null;
+        return;
+      }
+
+      visualizer.render();
+      animationFrame = requestAnimationFrame(renderFrame);
+    }
+
+    function startRendering() {
+      if (!visualizer || animationFrame !== null) return;
+      animationFrame = requestAnimationFrame(renderFrame);
+    }
+
+    function stopRendering() {
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+    }
+
+    function nextPreset() {
+      if (!visualizer || !presetNames.length) return;
+
+      let nextIndex = Math.floor(Math.random() * presetNames.length);
+
+      if (presetNames.length > 1 && nextIndex === presetIndex) {
+        nextIndex = (nextIndex + 1) % presetNames.length;
+      }
+
+      presetIndex = nextIndex;
+
+      const presets = window.base?.default || window.base;
+      const name = presetNames[presetIndex];
+
+      try {
+        visualizer.loadPreset(presets[name], 3.5);
+      } catch (error) {
+        console.error("MilkDrop preset failed:", error);
+      }
+    }
+
+    async function initializeMilkDrop() {
+      if (initialized) return;
+
+      try {
+        const presets = window.base?.default || window.base;
+
+        if (!presets) {
+          throw new Error("MilkDrop presets failed to load.");
+        }
+
+        presetNames = Object.keys(presets);
+
+        if (!presetNames.length) {
+          throw new Error("No MilkDrop presets were found.");
+        }
+
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+          throw new Error("Web Audio is not supported.");
+        }
+
+        audioContext = new AudioContextClass();
+
+        const rect = pane.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        visualizer = butterchurn.createVisualizer(
+          audioContext,
+          canvas,
+          {
+            width: Math.max(1, Math.round(rect.width * ratio)),
+            height: Math.max(1, Math.round(rect.height * ratio)),
+            pixelRatio: ratio,
+            textureRatio: 0.5
+          }
+        );
+
+        audioSource = audioContext.createMediaElementSource(audio);
+        audioDelay = audioContext.createDelay();
+
+        audioDelay.delayTime.value = 0.02;
+
+        audioSource.connect(audioDelay);
+        audioDelay.connect(audioContext.destination);
+        visualizer.connectAudio(audioDelay);
+
+        initialized = true;
+        pane.classList.add("milkdrop-ready");
+
+        nextPreset();
+        resizeVisualizer();
+
+        presetTimer = window.setInterval(nextPreset, 18000);
+
+        await audioContext.resume();
+        startRendering();
+      } catch (error) {
+        console.error("MilkDrop initialization failed:", error);
+      }
+    }
+
+    audio.addEventListener("play", async () => {
+      await initializeMilkDrop();
+
+      if (!audioContext || !visualizer) return;
+
+      try {
+        await audioContext.resume();
+        startRendering();
+      } catch (error) {
+        console.error("Could not start MilkDrop:", error);
+      }
+    });
+
+    audio.addEventListener("pause", stopRendering);
+    audio.addEventListener("ended", stopRendering);
+
+    window.addEventListener("resize", resizeVisualizer);
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(resizeVisualizer).observe(pane);
+    }
+
+    window.addEventListener("pagehide", () => {
+      stopRendering();
+
+      if (presetTimer !== null) {
+        clearInterval(presetTimer);
+      }
+    });
+
+    syncVisualizerBorder();
+  </script>
+
+  <script src="boot-animation.js?v=1"></script>
+  <script src="desktop.js?v=6"></script>
+
+</body>
+</html>
