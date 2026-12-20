@@ -212,8 +212,6 @@ function draw(t) {
     beam.addColorStop(0,'transparent');
     beam.addColorStop(.5,'rgba(255,255,255,'+(.54*sweep)+')');
     beam.addColorStop(1,'transparent');
-    g.fillStyle=beam;
-    g.fillRect(-135,-18,500,36);
     g.restore();
   }
   const approachStart = 4.30;
