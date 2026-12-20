@@ -416,3 +416,20 @@ body.muttxp-unlocked .app-frame {
         transform: scale(1) translateY(0);
     }
 }
+@font-face {
+    font-family: "Pixelated MS Sans Serif";
+    src: url("https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2")
+         format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-size: 12px;
+}
