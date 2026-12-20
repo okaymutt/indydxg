@@ -145,15 +145,23 @@ function draw(t) {
     const offsetY = (canvas.height - 540 * scale) / 2;
 
     g.setTransform(1, 0, 0, 1, 0, 0);
-
-    const background = Math.round(
-        8 + 165 * ease((t - .45) / 3.71)
-        - 25 * ease((t - 5.0) / 1.5)
+    
+    const gradient = g.createRadialGradient(
+        canvas.width * .5,
+        canvas.height * .43,
+        0,
+        canvas.width * .5,
+        canvas.height * .43,
+        Math.max(canvas.width, canvas.height) * .65
     );
-
-    g.fillStyle =
-        `rgb(${background},${background},${background})`;
-
+    
+    gradient.addColorStop(0, '#454545');
+    gradient.addColorStop(.25, '#252525');
+    gradient.addColorStop(.55, '#101010');
+    gradient.addColorStop(1, '#000000');
+    
+    g.fillStyle = gradient;
+    
     g.fillRect(0, 0, canvas.width, canvas.height);
 
     g.setTransform(
@@ -168,10 +176,12 @@ function draw(t) {
   const rebound = elapsed >= 0 ? .12*Math.exp(-elapsed*8)*Math.sin(elapsed*27) : 0;
   const size = baseSize*(1+rebound);
   const exit = 0;
-  const room = Math.round(8+165*ease((t-.45)/3.71)-25*ease((t-5.0)/1.5));
-  g.fillStyle = 'rgb('+room+','+room+','+room+')';
-  g.fillRect(0,0,960,540);
-  wash(250+230*ease(t/4.5),72+146*ease(t/4.7),440,.3+.29*ease((t-.8)/3.5));
+  wash(
+      250 + 230 * ease(t / 4.5),
+      72 + 146 * ease(t / 4.7),
+      440,
+      .04 + .08 * ease((t - .8) / 3.5)
+  );
   g.save();
   g.translate(x,y);
   g.rotate(angle);
@@ -229,10 +239,10 @@ function draw(t) {
   g.save();
   g.globalAlpha=ease((elapsed-.12)/.65);
   g.textAlign='center';
-  g.fillStyle='#242424';
-  g.font='600 62px system-ui';
-  g.fillText('MUTT XP',480,363);
-  g.fillStyle='#393939';
+  g.fillStyle = '#ffffff';
+  g.font = '600 62px system-ui';
+  g.fillText('MUTTXPᵀᴹ',480,363);
+  g.fillStyle = '#bbbbbb';
   g.font='500 13px system-ui';
   g.fillText('P E R S X N A L   M E D I A   S Y S T E M',480,395);
   g.restore();
