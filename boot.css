@@ -19,8 +19,10 @@
 
 #startup-canvas {
     display: none;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: auto;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
 
 #startup-screen.boot-playing #startup-canvas { display: block; }
