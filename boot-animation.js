@@ -167,7 +167,7 @@ function draw(t) {
   const brightness = unlit + (1-unlit)*lit;
   const rebound = elapsed >= 0 ? .12*Math.exp(-elapsed*8)*Math.sin(elapsed*27) : 0;
   const size = baseSize*(1+rebound);
-  const exit = ease((t-10.37)/.41);
+  const exit = 0;
   const room = Math.round(8+165*ease((t-.45)/3.71)-25*ease((t-5.0)/1.5));
   g.fillStyle = 'rgb('+room+','+room+','+room+')';
   g.fillRect(0,0,960,540);
