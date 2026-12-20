@@ -241,7 +241,7 @@ function draw(t) {
   g.textAlign='center';
   g.fillStyle = '#ffffff';
   g.font = '600 62px system-ui';
-  g.fillText('MUTTXPᵀᴹ',480,363);
+  g.fillText('[MUTTXP]ᵀᴹ',480,363);
   g.fillStyle = '#bbbbbb';
   g.font='500 13px system-ui';
   g.fillText('P E R S X N A L   M E D I A   S Y S T E M',480,395);
