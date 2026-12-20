@@ -416,13 +416,30 @@ body.muttxp-unlocked .app-frame {
         transform: scale(1) translateY(0);
     }
 }
+/* =========================================
+   MUTTXP // SYSTEM TYPOGRAPHY
+   ========================================= */
+
 @font-face {
     font-family: "Pixelated MS Sans Serif";
     src: url("https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2")
          format("woff2");
-    font-weight: normal;
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
+}
+
+@font-face {
+    font-family: "Pixelated MS Sans Serif";
+    src: url("https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif_bold.woff2")
+         format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --system-font: "Pixelated MS Sans Serif", Tahoma, sans-serif;
 }
 
 body,
@@ -430,6 +447,37 @@ button,
 input,
 select,
 textarea {
-    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-family: var(--system-font);
+}
+
+body {
     font-size: 12px;
+    line-height: 1.4;
+}
+
+.titlebar,
+.sidebar a,
+.track-meta h1,
+.track-meta p,
+.track-strip,
+.timeline,
+.player-status,
+.eyebrow,
+.control-deck label,
+footer {
+    font-size: 12px;
+}
+
+.logon-screen,
+#logon-button {
+    font-family: var(--system-font);
+}
+
+.track-meta h1 {
+    font-size: 16px;
+}
+
+.eyebrow,
+.player-status {
+    letter-spacing: 0;
 }
