@@ -333,28 +333,44 @@
         "muttxp-unlocked"
     );
 
-   if (startup && logon && loginButton) {
+
+if (startup && logon && loginButton) {
+
+    /* Start cinematic boot animation */
+
+    startup.classList.add("boot-playing");
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    /* Start the soundtrack */
+
+       if (!reducedMotion) {
+           window.MUTTXPBootAudio?.start();
+       }
    
-       /* Start cinematic boot animation */
-   
-       startup.classList.add("boot-playing");
-   
-       const reducedMotion = window.matchMedia(
-           "(prefers-reduced-motion: reduce)"
-       ).matches;
+       /* Hold the final logo before transitioning */
    
        setTimeout(() => {
    
            logon.hidden = false;
    
+           /* Fade music and visuals simultaneously */
+   
+           window.MUTTXPBootAudio?.fadeOut();
+   
            startup.classList.add("startup-exit");
    
            setTimeout(() => {
+   
                startup.remove();
                loginButton.focus();
+   
            }, 650);
    
-       }, reducedMotion ? 1500 : 5600);
+       }, reducedMotion ? 1500 : 7350);
+
 
         loginButton.addEventListener("click", () => {
 
