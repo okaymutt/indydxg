@@ -435,3 +435,19 @@ textarea {
     font-weight: normal;
     font-synthesis: none;
 }
+
+/* CRT scanline overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.18) 2px,
+        rgba(0, 0, 0, 0.18) 3px
+    );
+}
