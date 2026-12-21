@@ -17,6 +17,42 @@ const releases = [
       { title: "better luck next time.", src: "music/woes(song).wav", format: "WAV", durationNote: "" }
     ]
   },
+
+  {
+    title: "inarticulate.",
+    type: "SINGLE",
+    year: "2025",
+    cover: "coverarts/",
+    tracks: [
+    ]
+  },
+
+  {
+    title: "thxught we were dawgs.",
+    type: "SINGLE",
+    year: "2025",
+    cover: "coverarts/",
+    tracks: [
+    ]
+  },
+
+  {
+    title: "taken.",
+    type: "SINGLE",
+    year: "2024",
+    cover: "coverarts/",
+    tracks: [
+    ]
+  },
+
+  {
+    title: "",
+    type: "SINGLE",
+    year: "2025",
+    cover: "coverarts/",
+    tracks: [
+    ]
+  },
   
   {
     title: "nxdus txllens",
