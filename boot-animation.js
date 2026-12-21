@@ -258,26 +258,7 @@ function draw(t) {
 
     /* Original light sweep, without the white beam */
 
-    const sweep =
-        ease((t - 1.44) / .35)
-        * (1 - ease((t - 3.57) / .52));
-
-    if (sweep > 0) {
-
-        g.save();
-
-        g.globalCompositeOperation = 'screen';
-
-        const sx =
-            710 - 637 * clamp((t - 1.66) / 2.04);
-
-        const sy =
-            244 + 57 * Math.sin((t - 1.72) * 2.3);
-
-        wash(sx, sy, 215, .51 * sweep);
-        wash(sx, sy, 77, .66 * sweep);
-
-        g.restore();
+  
 
     }
 
